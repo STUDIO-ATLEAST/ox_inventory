@@ -44,9 +44,9 @@ const DragPreview: React.FC = () => {
 
   // grid inventory: R turns the dragged item, or the item under the cursor when nothing is dragged
   useEffect(() => {
-    if (!Grid.enabled) return;
-
+    // Grid.enabled is only set by the init event after mount, so check it per key press
     const onKey = (event: KeyboardEvent) => {
+      if (!Grid.enabled) return;
       if (event.key.toLowerCase() !== 'r' || event.repeat) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
